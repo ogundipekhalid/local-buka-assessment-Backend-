@@ -1,0 +1,7 @@
+.git
+.vs
+**/bin
+**/obj
+**/*.db
+**/.env*
+src/LocalBuka.API/appsettings.Development.json
