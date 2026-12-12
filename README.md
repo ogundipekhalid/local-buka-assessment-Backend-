@@ -4,18 +4,21 @@ ASP.NET Core 10 API with EF Core/SQLite, authentication, restaurant discovery, a
 
 ## Run locally
 
-Prerequisite: .NET 10 SDK.
-
-```powershell
-Copy-Item src/LocalBuka.API/appsettings.Example.json src/LocalBuka.API/appsettings.Development.json
-```
-
-Replace `Jwt:Key` in the local development settings with a random value of at least 32 characters. The development settings file is ignored by Git.
+Prerequisite: the **.NET 10 SDK**. Run the following from the backend repository root. The API uses **SQLite**, a free local database that needs no separate database server. By default, SQLite creates `localbuka.db` in the API project directory.
 
 ```powershell
 dotnet restore
+$bytes = New-Object byte[] 32
+$rng = [System.Security.Cryptography.RandomNumberGenerator]::Create()
+$rng.GetBytes($bytes)
+$key = [Convert]::ToBase64String($bytes)
+dotnet user-secrets set "Jwt:Key" $key --project src/LocalBuka.API/LocalBuka.API.csproj
+$rng.Dispose()
+Remove-Variable bytes, key, rng
 dotnet run --project src/LocalBuka.API/LocalBuka.API.csproj
 ```
+
+The generated signing key is stored in .NET User Secrets outside the repository. Never commit real JWT keys, passwords, or local development settings; `appsettings.Development.json` is ignored by Git. For deployment, provide the key through the hosting provider's secret environment configuration (`Jwt__Key`).
 
 On startup, the API applies EF migrations and seeds 50 sample restaurants if the database is empty. The local launch profile uses `http://localhost:49325` and `https://localhost:49324`. Swagger UI is available at `/swagger` in Development.
 
