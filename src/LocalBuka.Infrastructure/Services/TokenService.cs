@@ -15,7 +15,7 @@ public class TokenService(IConfiguration config) : ITokenService
         Issuer = "LocalBuka",
         Audience = "LocalBuka",
         Subject = new ClaimsIdentity([new Claim("sub", user.Id.ToString())]),
-        Expires = DateTime.UtcNow.AddHours(2),
+        Expires = DateTime.UtcNow.AddHours(12),
         SigningCredentials = new SigningCredentials(
             new SymmetricSecurityKey(Encoding.UTF8.GetBytes(config["Jwt:Key"]!)),
             SecurityAlgorithms.HmacSha256)
